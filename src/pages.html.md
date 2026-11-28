@@ -20,6 +20,7 @@ links about a variety of topics randomly organized as follow:
 - [Books](/books)
 - [Chess](/chess)
 - [Conlangs](/conlangs)
+- [Astronomy](/astronomy)
 - [Ecology](/ecology)
 - [History](/history)
 - [Units](/units)
