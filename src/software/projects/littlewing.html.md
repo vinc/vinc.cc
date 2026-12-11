@@ -4,16 +4,16 @@ title: Littlewing
 Little Wing: a chess engine written in Rust
 ===========================================
 
-[![Travis](https://img.shields.io/travis/vinc/littlewing/master.svg)](https://travis-ci.org/vinc/littlewing/branches)
-[![Crates.io](https://img.shields.io/crates/v/littlewing.svg)](https://crates.io/crates/littlewing)
+[![CI](https://github.com/vinc/littlewing/actions/workflows/rust.yml/badge.svg)](https://github.com/vinc/littlewing/actions/workflows/rust.yml)
+[![Crate](https://img.shields.io/crates/v/littlewing.svg)](https://crates.io/crates/littlewing)
 
-Little Wing is the successor of [Purple Haze](https://github.com/vinc/purplehaze).
+Little Wing is the successor of my previous engine [Purple Haze](https://github.com/vinc/purplehaze).
 
 The project started in December 2014 to learn the Rust language and play with
-bitboards. Both experiments were conclusive and Little Wing it is still
-maintained in 2023.
+bitboards, both experiments were conclusive and Little Wing it is still
+maintained in 2026.
 
-Currently evaluated at around 2200 ELO on CCRL 40/4 Rating List.
+Currently evaluated at 2500+ ELO on CCRL.
 
 [![asciicast](https://asciinema.org/a/146112.png)](https://asciinema.org/a/146112)
 
@@ -26,25 +26,29 @@ Features
   - XBoard and UCI communication protocols
   - Public API with [documented library](https://docs.rs/littlewing)
 - Board representation
+  - FEN support
   - Bitboard with LLVM CTPOP and CTTZ
   - Sliding piece attacks with Hyperbola Quintessence and First Rank Attacks
   - Zobrist hashing with Xorshift RNG
-  - Staged moves generation
-  - MVV/LVA and SEE moves ordering with insertion sort
-  - FEN support
-- Search
-  - Principal variation search
-  - Quiescence search
-  - Transposition table
-  - Null move pruning
-  - Internal iterative deepening
-  - Futility pruning
-  - Late move reduction
-  - Killer heuristic
+  - Staged move generation
+  - MVV/LVA, SEE, and HH moves ordering by insertion sort
 - Evaluation
-  - Piece square table evaluation
-  - Mobility evaluation
-  - Static exchange evaluation
+  - Tempo, Material, Mobility
+  - Piece Square Table (PST)
+  - Static Exchange Evaluation (SEE)
+- Search
+  - Principal Variation Search (PVS)
+  - Quiescence Search (QS)
+  - Delta Pruning (DP)
+  - Check Extension (CE)
+  - Transposition Table (TT) with prefetching
+  - Reverse Futility Pruning (RFP)
+  - Null Move Pruning (NMP)
+  - Internal Iterative Deepening (IID)
+  - Futility Pruning (FP)
+  - Late Move Reduction (LMR)
+  - Killer Heuristic (KH)
+  - History Heuristic (HH)
 
 
 Install
@@ -213,7 +217,7 @@ and in addition it has its own text-based user interface:
       uci                       Start UCI mode
       xboard                    Start XBoard mode
 
-    Made with <3 in 2014-2023 by Vincent Ollivier <v@vinc.cc>
+    Made with <3 in 2014-2026 by Vincent Ollivier <v@vinc.cc>
 
     Report bugs to https://github.com/vinc/littlewing/issues
 
@@ -226,6 +230,18 @@ Tests
 Run the test suite with Cargo:
 
     $ cargo test
+
+Run Sequential Probability Ratio Test (SPRT) at Short Time Control (STC) with
+gainer bounds:
+
+    $ make && cp target/release/littlewing littlewing-old
+    $ patch -p1 < something.patch
+    $ make && cp target/release/littlewing littlewing-new
+    $ sh tests/tournament.sh sprt stc gainer
+
+Or with non-regression bounds:
+
+    $ sh tests/tournament.sh sprt stc non-regression
 
 Little Wing also have a `perft` command for counting the number of nodes at
 each depth from the starting position.
