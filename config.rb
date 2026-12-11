@@ -59,6 +59,16 @@ if File.exist?("src/software/projects/.sync")
       end
     end
   end
+
+  url = "https://raw.githubusercontent.com/vinc/faeke/main/faeke.md"
+  puts "Fetching '#{url}' ..."
+  path = "src/conlangs/faeke.html.md"
+  File.open(path, "w") do |f|
+    URI.open(url) do |io|
+      f.write(io.read)
+    end
+  end
+
   File.unlink("src/software/projects/.sync")
 end
 
