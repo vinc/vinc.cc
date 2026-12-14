@@ -12,4 +12,4 @@ title: Software
 ## Old
 
 - [Archive](/software/archive)
-- [Gaming](/software/retro-gaming)
+- [Gaming](/software/gaming)

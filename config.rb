@@ -134,6 +134,7 @@ redirect "software/pkg.html", to: "/software/projects/pkg"
 redirect "software/purplehaze.html", to: "/software/projects/purplehaze"
 redirect "software/timetable.html", to: "/software/projects/timetable"
 redirect "software/ytdl.html", to: "/software/projects/ytdl"
+redirect "software/retro-gaming.html", to: "/software/gaming/retro"
 
 ready do
   sitemap.resources.each do |resource|
